@@ -8,10 +8,6 @@ headerImage:
 description: "Egrodic literature, spectral hypertext, tragic virtue: my review
   of Tom's Crossing"
 ---
-![Staffan the Stable Boy](https://i.postimg.cc/N0qrmg52/hilding-linnqvist-staffan-the-stable-boy.jpg)
-
-*"Staffan the Stable Boy", 1940s-50s, Hilding Linnqvist*
-
 ## _House_ and _Flame_
 The last date I ever went on was at a Barnes & Nobles with a horror fan. I went looking for a copy of _House of Leaves_ to show him. He flipped through it and said it gave him a headache. We had sex and then went to see a screening of _Blair Witch Project_. After a few days he let me down easy.
 
@@ -44,10 +40,6 @@ _Crossing_'s liberal page count, and the narrator's attempt to create the lexico
 Yes, an exploiter; yes, a murderer, fiend, blackguard, and many worse things. But I can't help but feel defensive of the much-maligned caste from which Danielewski draws the Porches: the toxic-masculine Good-'ol-boys; the uneducated townies; the white trash. This is a deeply maligned class of folk, most associated with the dirty, rotten, and abject. Old Porch in particular is associated with almost lurid displays of disgusting conduct: walking bare-foot in snow, vomiting in bushes, ripping out fingernails, and slaughtering animals.
 
 The xenophobe, the queerphobe, the racist and the misogynist et. al. have much to answer for; but it's this class which has been sullied as the primary denizens of "MAGA Country" when the most influential purveyors of that movement live, actually, in the gated neighborhoods of Florida and California. And yet if not for the assurances that the Porches are well-off, you could easily imagine the whole Porch coterie in a tableau by Shelby Lee Adams[^5], a photographer of Appalachian poverty. 
-
-![George's Branch Porch](https://s3.amazonaws.com/icptmsdata/a/d/a/m/adams_shelby_lee_356_1991_431989_displaysize.jpg)
-
-*"George's Branch Porch", 1991. Shelby Lee Adams. Gelatin Silver Print.* 
 
 In an Adams portrait, we might see each Porch brother adopting a naturalistic pose in the locale-- perhaps behind the Porch household with the Katanogos in the background, or along the fence line of Paddock B, or in front of the Porch Meats abattoir, replete with metal implements stained by either rust or blood-- their individual features in sharp fidelity against the muddy and beaten environment around them. A vernacular vitality. But the eye would be drawn first (by staging as well as, possibly, a bit of dark-room dodging) to the patriarchal Orwin "Old" Porch. 
 
