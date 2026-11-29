@@ -8,7 +8,7 @@ headerImage:
 description: "Egrodic literature, spectral hypertext, tragic virtue: my review
   of Tom's Crossing"
 ---
-![](https://www.artnet.com/WebServices/images/ll00668lldJC8JFg1KECiCfDrCWvaHBOc8o5G/hilding-linnqvist-staffan-the-stable-boy.jpg)
+![Staffan the Stable Boy](https://i.postimg.cc/N0qrmg52/hilding-linnqvist-staffan-the-stable-boy.jpg)
 
 *"Staffan the Stable Boy", 1940s-50s, Hilding Linnqvist*
 
