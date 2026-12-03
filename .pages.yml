@@ -121,15 +121,12 @@ content:
                 required: false
                 options:
                   collection: artists
-                options:
-                  collection: artists
                   search: "name"
                   value: "{name}"
                   label: "{name}"
               - name: license
                 label: License
                 type: select
-                multiple: false
                 options: 
                   values: ["CC0", "artist"]
               - name: sensitive
@@ -198,7 +195,6 @@ content:
     label: Serial Works
     path: src/content/writing/serial
     type: file
-    primary: title
     filename: '{primary}/{primary}.json'
     list: true
     fields:
@@ -217,7 +213,7 @@ content:
         label: Pages
         list: true
         type: object
-        field: 
+        fields: 
           - name: title
             label: Title
             type: string
@@ -241,7 +237,6 @@ content:
     path: src/_data/artists
     format: json
     filename: '{primary}.json'
-    primary: name
     type: collection
     fields:
       - name: name
