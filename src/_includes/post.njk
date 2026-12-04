@@ -114,7 +114,9 @@ article {
     transition: all 200ms ease-out allow-discrete;
     opacity: 0;
     transform: translateY(-5%);
-    border-radius: 2px;
+    color: var(--text);
+    background: var(--bg);
+    border-radius: 5px;
     border: 1px solid var(--blue);
 
     p {
@@ -213,7 +215,7 @@ window.addEventListener("DOMContentLoaded", ()=>{
         footnotes.forEach((el, i)=>{
             let hoverOverTimeout, popoverHideTimeout;
             const 
-                interestDelay = 500,
+                interestDelay = 250,
                 popoverHideDelay = 100,
                 anchorName = `--tooltip-anchor-${i}`,
                 tooltip = document.getElementById(el.getAttribute("interestfor"));
