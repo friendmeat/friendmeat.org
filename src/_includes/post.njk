@@ -48,11 +48,14 @@ article {
         position: relative;
         &::before {
             content:'\201C';
+            color: var(--blue);
             z-index: -100;
             position: absolute;
-            transform: translateX(-25%) translateY(-25%);
-            font-size:100pt;
-            filter:opacity(0.2);
+            font-size: 50pt;
+            translate: -25% 25%;
+            @media screen and (min-width: 600px){
+                translate: -75px 0%;
+            }
         }
     }
 
