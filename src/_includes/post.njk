@@ -30,7 +30,7 @@ article {
 
     img {
         display: block;
-        width: 75%;
+        width: 100%;
         height: auto;
         margin: 0 auto;
     }
@@ -48,11 +48,14 @@ article {
         position: relative;
         &::before {
             content:'\201C';
+            color: var(--blue);
             z-index: -100;
             position: absolute;
-            transform: translateX(-25%) translateY(-25%);
-            font-size:100pt;
-            filter:opacity(0.2);
+            font-size: 50pt;
+            translate: -25% 25%;
+            @media screen and (min-width: 600px){
+                translate: -75px 0%;
+            }
         }
     }
 
@@ -101,6 +104,40 @@ article {
     color: var(--blue);
     font-size: 15pt;
 }
+
+.post-aside {
+    position: absolute;
+}
+
+.footnote-tooltip {
+    position-area: top;
+    transition: all 200ms ease-out allow-discrete;
+    opacity: 0;
+    transform: translateY(-5%);
+    color: var(--text);
+    background: var(--bg);
+    border-radius: 5px;
+    border: 1px solid var(--blue);
+
+    p {
+        max-width: 500px;
+    }
+
+    &::backdrop {
+        display: none;
+    }
+
+    &:popover-open {
+        opacity: 1;
+
+        @starting-style {
+            opacity: 0;
+            transform: translateY(5%);
+        }
+    }
+}
+
+
 {%- endcss -%}
 
 {%- block head -%}
@@ -130,7 +167,7 @@ article {
 <small class="post-description">{{ description }}</small>
 {% if headerImage.src %}
 <picture class="post-banner">
-<img eleventy:ignore src="{{ headerImage.src | threshold(500, 192) }}" alt="{{ headerImage.alt }}" loading="lazy" decoding="async" />
+<img eleventy:ignore src="{{ headerImage.src | threshold(500, 192) if headerImage.format else headerImage.src }}" alt="{{ headerImage.alt }}" loading="lazy" decoding="async" />
 </picture>
 {% endif %}
 {{ macros.blogPostInfo({date: date, tags: topics}) }}
@@ -153,9 +190,10 @@ article {
 {% if nextPost %}<div aria-label="Next Post" class="pagination-option next-post"><span class="pagination-arrow">&lt;==</span><a href="{{ nextPost.url }}">{{ nextPost.data.title }}</a></div>{% endif %}
 {{ super() }}
 {% endblock footer %}
-
 {% js %}
 window.addEventListener("DOMContentLoaded", ()=>{
+
+    /* Flash the target header when navigating from the table of contents*/
     document.querySelectorAll("nav.toc a").forEach(el=>{
         let timeoutHandle;
         const header = document.getElementById(el.getAttribute("href").slice(1));
@@ -167,6 +205,46 @@ window.addEventListener("DOMContentLoaded", ()=>{
                     timeoutHandle = 0;
             }, 3000)
        } 
-    })})
+    })});
+
+
+    /* Polyfill interest invoking */
+    const interestInvokerSupported = Object.hasOwn(HTMLButtonElement.prototype, "interestForElement");
+    if (!interestInvokerSupported){
+        const footnotes = document.querySelectorAll("article sup.footnote-ref a");
+        footnotes.forEach((el, i)=>{
+            let hoverOverTimeout, popoverHideTimeout;
+            const 
+                interestDelay = 250,
+                popoverHideDelay = 100,
+                anchorName = `--tooltip-anchor-${i}`,
+                tooltip = document.getElementById(el.getAttribute("interestfor"));
+            
+
+            el.style.anchorName = anchorName;
+            tooltip.style.positionAnchor = anchorName;
+
+            function hideTooltip(){
+                clearTimeout(hoverOverTimeout);
+                popoverHideTimeout = setTimeout(()=>{
+                    tooltip.hidePopover();
+                }, popoverHideDelay)
+            }
+
+            el.addEventListener("mouseover", function(){
+                clearTimeout(popoverHideTimeout);
+                hoverOverTimeout = setTimeout(()=>{
+                    tooltip.showPopover();
+                }, interestDelay)
+            });
+
+            el.addEventListener("mouseleave", ()=>hideTooltip());
+
+            tooltip.addEventListener("mouseover", ()=>clearTimeout(popoverHideTimeout));
+
+            tooltip.addEventListener("mouseleave", ()=>hideTooltip());
+
+            });
+        }
 });
 {% endjs %}
