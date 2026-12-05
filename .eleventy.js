@@ -370,6 +370,29 @@ export default function(eleventyConfig) {
         return content
     });
 
+    eleventyConfig.addTransform("footnote-tooltips", function(content){
+        // Skip anything that isn't a blog post
+        if (!/\/blog\/\d{4}\/[(\/\d{2})]+/gi.test(this.page.url)) return content;
+
+        const $ = cheerio.load(content);
+        $("article sup.footnote-ref a").map(function(i){
+            const el  = $(this);
+
+            // Get footnote content
+            const footnote = $(el.attr("href"));
+            const footnoteContent = footnote.text().replace('↩︎', '');
+
+            // Create tooltip popover
+            const tooltipId = `footnote-tooltip-${i}`;
+            const tooltip = `<aside id="${tooltipId}" class="footnote-tooltip" popover>
+                <p>${footnoteContent}</p>
+            </aside>`
+            el.attr("interestfor", tooltipId);
+            $("body").append(tooltip);
+        })
+        return $.html();
+    });
+
     return {
         dir: {
             input: "src",
