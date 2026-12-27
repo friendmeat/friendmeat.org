@@ -44,7 +44,7 @@ content:
         options:
           multiple: true
           creatable: true
-          values: [links, likes, weeklies]
+          values: [links, likes, weeklies, yearlies]
       - name: description
         label: Description
         description: Excerpt to be displayed in the post preview
