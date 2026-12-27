@@ -9,6 +9,7 @@ headerImage:
   format: false
 topics:
   - likes
+  - yearlies
 description: "simulacral glitz, e-ink-tronica, anglo-denpa, and my eunuch era:
   things I liked this year."
 ---
